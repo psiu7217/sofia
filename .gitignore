@@ -1,0 +1,6 @@
+.env
+.env.*
+openrouter-api-key.txt
+secrets/
+node_modules/
+*.log

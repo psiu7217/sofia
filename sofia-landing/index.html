@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Иконка сайта. Основная — прямо здесь, строкой: браузеру не нужно
+      никуда ходить, а каждый запрос к нашему хостингу стоит около
+      полусекунды. Прежняя ссылка вела на /favicon.ico, которого не было:
+      правило сервера отдаёт вместо пропавшего файла целую страницу, и
+      браузер честно скачивал 140 КБ разметки, пытаясь прочесть её как
+      картинку. Файлы рядом нужны тем, кто строкой не умеет: поисковикам
+      (Google показывает иконку в выдаче и берёт её только файлом) и
+      айфону при добавлении на домашний экран.
+    -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23s)'/%3E%3Ctext x='32' y='46' text-anchor='middle' fill='%23fff' font-family='Helvetica Neue,Helvetica,Arial,sans-serif' font-size='42' font-weight='700'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <!--
+      Имя файла нарочно не apple-touch-icon.png: защита хостинга отдаёт на
+      этот адрес 403 (видимо, считает обращение к стандартному имени
+      сканированием). Те же байты под именем icon-180.png отдаются обычным
+      образом, а айфон берёт иконку по ссылке ниже, а не по имени файла.
+    -->
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <meta name="theme-color" content="#020617" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <meta name="description" content="Sofia AI — персональная профориентация с AI-анализом и разбором с профориентатором" />
+    <title>Sofia AI — Демо профориентации</title>
+    <!--
+      Карточка ссылки. Без неё Telegram, WhatsApp и соцсети показывали голый
+      адрес — а ссылками на сайт делятся 172 профориентатора.
+      Адрес страницы (og:url) намеренно не указан: этот же файл отдают личные
+      сайты консультантов, и жёсткий адрес увёл бы превью на чужой домен.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sofia AI" />
+    <meta property="og:title" content="Демо Sofia AI — карьерный ориентир до подписки" />
+    <meta
+      property="og:description"
+      content="Пройдите 12 вопросов и получите бесплатный разбор интересов с рекомендациями MiniMax. Оплата в демо тестовая."
+    />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      Шрифты Google здесь не подключены — сайт рисуется системным шрифтом.
+      Прежняя сборка оставляла preconnect к fonts.googleapis.com: браузер
+      честно устанавливал соединение с чужим сервером, ничего оттуда не
+      запрашивая. На телефоне это лишние 2-3 обращения к сети в тот самый
+      момент, когда она нужна нашим файлам. Убрано.
+    -->
+    <script src="/_sofia/theme.js"></script>
+    <!--
+      Разметка для поисковиков и ИИ-ответчиков. Описывает, что Sofia AI —
+      отдельная организация с основателем, двумя услугами и набором
+      вопросов-ответов. Без неё поисковик видит просто текст и путает
+      нас с роботом Софией от Hanson Robotics.
+    -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://welcome.sofiaai.pro/#organization","name":"Sofia AI","alternateName":["София AI","Sofia AI Профориентация"],"url":"https://welcome.sofiaai.pro/","description":"Профориентация с AI-анализом: персональный отчёт о талантах, ролях силы и векторе развития и разбор с профориентатором. Для взрослых и подростков.","founder":{"@id":"https://welcome.sofiaai.pro/#founder"},"areaServed":"Worldwide","knowsLanguage":["ru"],"sameAs":["https://www.youtube.com/@NikitaKurakin","https://rutube.ru/channel/8551931/","https://t.me/kurakinn"]},{"@type":"Person","@id":"https://welcome.sofiaai.pro/#founder","name":"Никита Куракин","alternateName":"Nikita Kurakin","jobTitle":"Основатель Sofia AI","worksFor":{"@id":"https://welcome.sofiaai.pro/#organization"},"sameAs":["https://www.youtube.com/@NikitaKurakin","https://t.me/kurakinn","https://rutube.ru/channel/8551931/"]},{"@type":"WebSite","@id":"https://welcome.sofiaai.pro/#website","url":"https://welcome.sofiaai.pro/","name":"Sofia AI","inLanguage":"ru","publisher":{"@id":"https://welcome.sofiaai.pro/#organization"}},{"@type":"Service","@id":"https://welcome.sofiaai.pro/#pro","name":"Sofia Pro","serviceType":"Профориентация для взрослых","provider":{"@id":"https://welcome.sofiaai.pro/#organization"},"audience":{"@type":"Audience","suggestedMinAge":18},"description":"Профориентация и распаковка личности для взрослых. Полный аналитический отчёт 60+ страниц и разбор с профориентатором."},{"@type":"Service","@id":"https://welcome.sofiaai.pro/#junior","name":"Sofia Junior","serviceType":"Профориентация для подростков","provider":{"@id":"https://welcome.sofiaai.pro/#organization"},"audience":{"@type":"Audience","suggestedMinAge":12,"suggestedMaxAge":18},"description":"Профориентация для подростков и родителей. Адаптированный отчёт 50+ страниц и разбор с профориентатором."},{"@type":"FAQPage","@id":"https://welcome.sofiaai.pro/#faq","mainEntity":[{"@type":"Question","name":"Чем Sofia AI отличается от тестов?","acceptedAnswer":{"@type":"Answer","text":"Sofia AI — это полноценный чекап личности, а не быстрый тест. Используем набор методологий и тестов, но главное отличие — разбор с профориентатором, который помогает распаковаться глубже. Вместо ярлыков вы получаете полный отчёт с объяснениями и план действий."}},{"@type":"Question","name":"Сколько времени занимает заполнение?","acceptedAnswer":{"@type":"Answer","text":"Заполнение данных занимает время, необходимое для глубокого понимания. После заполнения отчёт готовится, затем проходит разбор с профориентатором."}},{"@type":"Question","name":"Когда готов отчёт?","acceptedAnswer":{"@type":"Answer","text":"Отчёт готовится после завершения заполнения данных. Точные сроки зависят от объёма информации."}},{"@type":"Question","name":"Как проходит разбор с профориентатором?","acceptedAnswer":{"@type":"Answer","text":"Вместе с профориентатором вы разбираете отчёт-презентацию, фиксируете выводы и следующий шаг. Профориентатор помогает распаковаться глубже и понять, как применить результаты."}},{"@type":"Question","name":"Что я получу на выходе?","acceptedAnswer":{"@type":"Answer","text":"Вы получите отчёт-презентацию (60+ страниц для Pro, 50+ для Junior) в формате PDF и выводы, зафиксированные во время разбора с профориентатором."}},{"@type":"Question","name":"Это для детей или взрослых?","acceptedAnswer":{"@type":"Answer","text":"Sofia AI подходит для всех возрастов. У нас есть адаптированные подходы для подростков (Sofia Junior, 12–18) и для взрослых (Sofia Pro, 18+). Система учитывает возрастные особенности и жизненный опыт каждого пользователя."}},{"@type":"Question","name":"Нужна ли регистрация?","acceptedAnswer":{"@type":"Answer","text":"Да, для прохождения профориентации требуется регистрация, чтобы сохранять результаты, отслеживать прогресс и получать доступ к отчёту."}},{"@type":"Question","name":"Можно ли использовать консультанту?","acceptedAnswer":{"@type":"Answer","text":"Да, консультанты и профориентаторы могут использовать Sofia AI как профессиональный инструмент в своей работе. Для этого доступны расширенные возможности для работы с клиентами."}}]}]}</script>
+    <script type="module" src="/_sofia/landing.js"></script>
+    <link rel="stylesheet" href="/_sofia/landing.css">
+      <meta name="robots" content="noindex, nofollow">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Короткий тест рабочих интересов. Примерьте карьерные направления и получите практический первый шаг.">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Карта интересов — карьерный ориентир</title>
+  <link rel="icon" href="/assets/hero.webp" type="image/webp">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#home" aria-label="Карта интересов, главная">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Карта интересов</span>
+      </a>
+      <nav class="top-links" aria-label="Основная навигация">
+        <a href="#method">Как это работает</a>
+        <a href="#example">Пример результата</a>
+      </nav>
+      <a class="button button-small button-outline header-start" href="#test">Пройти тест</a>
+      <a class="text-link exit-link" href="#home" hidden>На главную</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="landing">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Профориентация для взрослых</p>
+          <h1 id="hero-title">Куда двигаться <em>в карьере?</em></h1>
+          <p class="hero-description">Узнайте, какие рабочие задачи вам ближе. Получите направления для пробы и конкретный шаг на эту неделю.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#test">Пройти бесплатный тест</a>
+            <a class="text-link" href="#example">Посмотреть пример</a>
+          </div>
+          <ul class="hero-meta" aria-label="Условия теста">
+            <li>12 вопросов</li>
+            <li>Около 3 минут</li>
+            <li>Без регистрации</li>
+          </ul>
+        </div>
+        <figure class="hero-visual">
+          <img src="/assets/hero.webp" width="1400" height="1050" fetchpriority="high" alt="">
+        </figure>
+      </section>
+
+      <section class="wrap method" id="method" aria-labelledby="method-title">
+        <div class="section-lead">
+          <h2 id="method-title">От интереса к действию</h2>
+          <p>Короткий опрос помогает понять, что стоит проверить на практике.</p>
+        </div>
+        <div class="method-grid">
+          <article>
+            <h3>Оцените задачи</h3>
+            <p>Выберите, насколько вам интересно было бы заниматься каждой из них.</p>
+          </article>
+          <article>
+            <h3>Получите ориентир</h3>
+            <p>Посмотрите на шесть видов рабочих интересов и ответы, которые повлияли на результат.</p>
+          </article>
+          <article>
+            <h3>Попробуйте на деле</h3>
+            <p>Выберите небольшую задачу, чтобы проверить новое направление на своём опыте.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap example-section" id="example" aria-labelledby="example-title">
+        <div class="example-copy">
+          <p class="eyebrow">Пример результата</p>
+          <h2 id="example-title">Когда интересно искать причины</h2>
+          <p>Представим, что вы высоко оценили поиск закономерностей и проверку гипотез. В карте появятся задачи из аналитики и исследования продуктов.</p>
+          <button type="button" class="button button-outline" data-action="open-example">Открыть пример</button>
+          <p class="inline-error" id="example-error" role="alert" hidden></p>
+        </div>
+        <div class="example-card">
+          <div class="example-card-main">
+            <p class="example-card-label">Выраженный интерес</p>
+            <h3>Исследование</h3>
+            <div class="example-score">
+              <progress max="5" value="5" aria-label="Интерес к исследованию — 5 из 5"></progress><span>5 из 5</span>
+            </div>
+          </div>
+          <div class="example-card-step">
+            <p class="example-card-label">Первый шаг</p>
+            <p>Возьмите таблицу на знакомую тему. Найдите одно изменение и придумайте два способа проверить его причину.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap app" id="app" hidden></div>
+    <noscript><p class="wrap noscript">Для прохождения теста включите JavaScript в браузере.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>Локальный прототип для тестового задания SOFIA AI</span>
+      <a href="https://www.onetcenter.org/IP.html" target="_blank" rel="noreferrer">Об основе методики RIASEC</a>
+    </div>
+  </footer>
+</body>
+</html>

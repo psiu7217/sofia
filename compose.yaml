@@ -1,0 +1,59 @@
+name: sofia-demo
+services:
+  app:
+    image: node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+    user: "${SOFIA_USER:?Set SOFIA_USER to the UID and GID of the key owner}"
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SOFIA_DEMO_HOST: 0.0.0.0
+      OPENROUTER_API_KEY_FILE: /run/secrets/openrouter-api-key.txt
+    volumes:
+      - ./server.mjs:/app/server.mjs:ro
+      - ./lib:/app/lib:ro
+      - ./public:/app/public:ro
+      - ./prompts:/app/prompts:ro
+      - ./sofia-landing:/app/sofia-landing:ro
+      - ./package.json:/app/package.json:ro
+      - type: bind
+        source: ../secrets/openrouter-api-key.txt
+        target: /run/secrets/openrouter-api-key.txt
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/api/assessment').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    networks: [proxy]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik-proxy
+      traefik.http.services.sofia-demo.loadbalancer.server.port: "4173"
+      traefik.http.routers.sofia-demo.rule: "Host(`sofia.anisko.com.by`)"
+      traefik.http.routers.sofia-demo.entrypoints: websecure
+      traefik.http.routers.sofia-demo.tls.certresolver: le
+      traefik.http.routers.sofia-demo.middlewares: sofia-headers
+      traefik.http.middlewares.sofia-headers.headers.customresponseheaders.X-Robots-Tag: "noindex, nofollow, noarchive"
+      traefik.http.routers.sofia-analysis.rule: "Host(`sofia.anisko.com.by`) && Path(`/api/analysis`)"
+      traefik.http.routers.sofia-analysis.entrypoints: websecure
+      traefik.http.routers.sofia-analysis.tls.certresolver: le
+      traefik.http.routers.sofia-analysis.middlewares: sofia-headers,sofia-per-ip,sofia-total
+      traefik.http.middlewares.sofia-per-ip.ratelimit.average: "5"
+      traefik.http.middlewares.sofia-per-ip.ratelimit.period: 1m
+      traefik.http.middlewares.sofia-per-ip.ratelimit.burst: "3"
+      traefik.http.middlewares.sofia-total.ratelimit.sourcecriterion.requesthost: "true"
+      traefik.http.middlewares.sofia-total.ratelimit.average: "60"
+      traefik.http.middlewares.sofia-total.ratelimit.period: 1h
+      traefik.http.middlewares.sofia-total.ratelimit.burst: "10"
+
+networks:
+  proxy:
+    external: true
+    name: traefik-proxy
