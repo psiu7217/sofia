@@ -19,6 +19,12 @@ test('serves the page, test, result and a zero-charge simulated checkout', async
   const page = await get('/test');
   assert.equal(page.status, 200);
   assert.match(await page.text(), /Sofia AI — Карьерный ориентир/);
+  const head = await fetch(base + '/test', { method: 'HEAD' });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+  const privacy = await get('/welcome/privacy.php');
+  assert.equal(privacy.status, 200);
+  assert.match(await privacy.text(), /Как используются ответы/);
   assert.equal((await get('/report-topics.js')).status, 200);
   const { questions } = await (await get('/api/assessment')).json();
   assert.equal(questions.length, 12);

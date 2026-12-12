@@ -47,6 +47,7 @@ test('sends the scored interests and normalized timing to MiniMax and validates 
       const input = JSON.parse(request.messages[1].content);
       assert.deepEqual(input.interests, profile.interests);
       assert.deepEqual(input.ratingCounts, profile.ratingCounts);
+      assert.equal(input.timingFocusId, 'patterns');
       assert.equal(input.reportTopics.length, 10);
       assert.ok(input.reportTopics.some(({ id }) => id === 'professions'));
       assert.deepEqual(input.responses.find(({ id }) => id === 'patterns').timing, profile.timings.patterns);
@@ -61,6 +62,27 @@ test('sends the scored interests and normalized timing to MiniMax and validates 
   assert.deepEqual(result.chartNotes, response.chartNotes);
   assert.deepEqual(result.directions, mock.directions);
   assert.deepEqual(result.personalTopics, personalTopics);
+});
+
+test('discards an unsupported timing question while keeping the rest of the AI report', async () => {
+  const mock = generateMockAnalysis(profile);
+  const response = {
+    ...mock,
+    title: 'Два варианта для сравнения',
+    directions: mock.directions.map((direction, index) => ({ ...direction, code: profile.leaders[index].code })),
+    timingFocusId: 'experiment',
+    step: { ...mock.step, next: 'Уточнение по неверному заданию' },
+    chartNotes: { interests: 'Два ведущих интереса.', ratings: 'Разные оценки.' },
+  };
+  const analyze = createOpenRouterAnalyzer({
+    readKey: async () => 'test-only-key',
+    fetchImpl: async () => Response.json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(response) } }] }),
+  });
+  const result = await analyze(profile);
+  assert.equal(result.source, 'openrouter');
+  assert.equal(result.title, response.title);
+  assert.equal(result.timingFocusId, null);
+  assert.equal(result.step.next, mock.step.next);
 });
 
 test('keeps the result available when the key is missing or the model output is malformed', async () => {

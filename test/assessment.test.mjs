@@ -39,6 +39,27 @@ test('close or low ratings produce an exploration prompt without a forced career
   assert.deepEqual(generateMockAnalysis(low).directions, []);
 });
 
+test('one positive answer among neutral ratings does not suggest multiple strong interests', () => {
+  const profile = scoreAssessment({ ...sampleSubmission, answers: { ...allAnswers(3), patterns: 4 } });
+  assert.equal(profile.mode, 'low');
+  assert.deepEqual(profile.leaders, []);
+  assert.deepEqual(generateMockAnalysis(profile).directions, []);
+});
+
+test('only equal, high, unrevised answers can guide the follow-up after the reading adjustment', () => {
+  const timing = (activeIntervalMs, revisions = 0) => ({ firstAnswerAfterMs: 65_000, activeIntervalMs, revisions });
+  const focus = (timings) => scoreAssessment({ ...sampleSubmission, timings }).timingFocusId;
+  const pair = { patterns: timing(15_000), experiment: timing(5000) };
+  assert.equal(focus(pair), 'patterns');
+  assert.equal(focus({ ...pair, patterns: timing(14_999) }), null);
+  assert.equal(focus({ ...pair, experiment: timing(5000, 1) }), null);
+  assert.equal(focus({ ...pair, patterns: timing(60_001) }), null);
+  assert.equal(focus({ patterns: timing(25_000), story: timing(5000) }), null);
+  assert.equal(focus({ ...pair, illustrate: timing(5000), story: timing(33_000) }), 'story');
+  const broad = scoreAssessment({ ...sampleSubmission, answers: allAnswers(5), timings: pair });
+  assert.equal(broad.timingFocusId, null);
+});
+
 test('uses the top two close interests when the second rank is distinct', () => {
   const answers = {
     ...allAnswers(2), patterns: 5, experiment: 5, illustrate: 5, story: 4, explain: 4, support: 4,

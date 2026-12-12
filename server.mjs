@@ -15,6 +15,7 @@ const MAX_BODY_BYTES = 4096;
 const staticFiles = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/test', ['test.html', 'text/html; charset=utf-8']],
+  ['/welcome/privacy.php', ['privacy.html', 'text/html; charset=utf-8']],
   ['/sofia-flow.css', ['sofia-flow.css', 'text/css; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/report-topics.js', ['report-topics.js', 'text/javascript; charset=utf-8']],
@@ -84,7 +85,7 @@ export function createAppServer({ analyze = generateMockAnalysis } = {}) {
       const { pathname } = new URL(request.url, `http://${HOST}`);
       if (await serveSofiaLanding(request, response, pathname)) return;
 
-      if (request.method === 'GET' && staticFiles.has(pathname)) {
+      if ((request.method === 'GET' || request.method === 'HEAD') && staticFiles.has(pathname)) {
         const [file, type] = staticFiles.get(pathname);
         send(response, 200, type, await readFile(new URL(file, APP_ROOT)));
         return;

@@ -19,8 +19,12 @@ let answerIntervalStartedAt = 0;
 let answerVisibleSince = null;
 let answerVisibleMs = 0;
 
+function newSession(version = null) {
+  return { version, step: 0, answers: {}, timings: {}, testStartedAt: null, goal: 'explore', result: null, receipt: null };
+}
+
 function readSession() {
-  const empty = { version: null, step: 0, answers: {}, timings: {}, testStartedAt: null, goal: 'explore', result: null, receipt: null };
+  const empty = newSession();
   try {
     const saved = JSON.parse(sessionStorage.getItem(sessionKey));
     if (!saved?.answers || typeof saved.answers !== 'object' || Array.isArray(saved.answers)) return empty;
@@ -154,12 +158,7 @@ function showTestStart() {
     .then((data) => {
       assessment = data;
       if (state.version !== data.version) {
-        state.version = data.version;
-        state.step = 0;
-        state.answers = {};
-        state.timings = {};
-        state.testStartedAt = null;
-        state.goal = 'explore';
+        state = newSession(data.version);
         saveSession();
       }
       if (route() === 'test') renderTest();
@@ -421,14 +420,19 @@ function renderSubscription() {
         ${receipt ? '' : '<button type="button" class="button button-primary" data-action="checkout">Проверить демо-оплату</button>'}
       </div>
     </section>`;
-  focusPage();
-  if (receipt) document.querySelector('#payment-status').focus({ preventScroll: true });
+  if (receipt) {
+    const status = document.querySelector('#payment-status');
+    status.focus({ preventScroll: true });
+    status.closest('.success-card').scrollIntoView({ block: 'center', behavior: 'instant' });
+  } else {
+    focusPage();
+  }
 }
 
 document.addEventListener('change', (event) => {
   const field = event.target;
   if (field.form?.id !== 'assessment-form') return;
-  if (state.result && !state.result.example) {
+  if (state.result) {
     state.result = null;
     state.receipt = null;
   }
@@ -474,6 +478,12 @@ document.addEventListener('submit', (event) => {
     return;
   }
 
+  // Changing any answer or the goal clears this report. A retry of a fallback is intentional.
+  if (state.result?.source === 'openrouter' && !state.result.example) {
+    go('result');
+    return;
+  }
+
   const timings = JSON.parse(form.elements.namedItem('timings').value);
   const values = { version: assessment.version, answers: state.answers, goal: state.goal, timings };
   void withBusy(form.querySelector('[type="submit"]'), errorElement, 'Готовим результат…', async () => {
@@ -514,7 +524,8 @@ document.addEventListener('click', (event) => {
       go('test');
       break;
     case 'restart':
-      state = { version: state.version, step: 0, answers: {}, timings: {}, testStartedAt: Date.now(), goal: 'explore', result: null, receipt: null };
+      state = newSession(state.version);
+      state.testStartedAt = Date.now();
       saveSession();
       go('test');
       break;
